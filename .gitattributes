@@ -2,4 +2,4 @@
 *.png binary
 *.ttf binary
 *.jks binary
-web/*.js linguist-generated=false linguist-detectable=true
+web/*.js linguist-generated=false linguist-vendored=false linguist-documentation=false linguist-detectable=true linguist-language=JavaScript
