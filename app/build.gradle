@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing: CI passes the keystore through environment variables (from the repository's secrets);
+// local builds read the same values from keystore/signing.properties. Without either, the debug key is used.
+def signingProps = new Properties()
+def signingFile = rootProject.file('keystore/signing.properties')
+if (signingFile.exists()) signingFile.withInputStream { signingProps.load(it) }
+def sign = { String key -> System.getenv(key) ?: signingProps.getProperty(key) }
+
+android {
+    namespace 'com.luna.todomoon'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.luna.todomoon"
+        minSdk 24
+        targetSdk 34
+        // To release a new version: raise versionCode by 1 and change versionName.
+        // GitHub Actions then builds the APK and publishes a release "v<versionName>".
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        release {
+            def store = sign('ANDROID_KEYSTORE_FILE')
+            if (store) {
+                storeFile file(store)
+                storePassword sign('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias sign('ANDROID_KEY_ALIAS')
+                keyPassword sign('ANDROID_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig sign('ANDROID_KEYSTORE_FILE') ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

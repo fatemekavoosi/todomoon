@@ -1,0 +1,14 @@
+tools/
+build.ps1
+.gradle/
+.gradle-home/
+build/
+app/build/
+local.properties
+keystore/
+*.jks
+*.keystore
+*.apk
+app/src/main/assets/www/
+.idea/
+*.iml
