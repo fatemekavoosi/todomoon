@@ -1436,6 +1436,34 @@ const SNOOZE_T = {
   ur: { snooze: "اسنوز", snoozeSm: "یاددہانی پر «بعد میں یاد دلائیں» بٹن", snoozeFor: "کتنی دیر بعد", later: (n) => `${n} منٹ بعد` },
   id: { snooze: "Tunda", snoozeSm: "Tombol “ingatkan nanti” pada pengingat", snoozeFor: "Tunda selama", later: (n) => `${n} menit lagi` }
 };
+/* reminder sound from the user's own files (Settings › Notifications; Android app only) */
+const TONE_T = {
+  fa: { tone: "صدای یادآور", sm: "یک بار پخش می‌شود و با بستن اعلان قطع می‌شود", def: "صدای پیش‌فرض گوشی", mine: "از فایل‌های من", pick: "انتخاب فایل", change: "تغییر", test: "پخش آزمایشی", set: "صدای یادآور عوض شد", big: "این فایل خیلی بزرگ است (حداکثر ۳۰ مگابایت)", fail: "این فایل قابل استفاده نیست" },
+  en: { tone: "Reminder sound", sm: "Plays once and stops when you dismiss the notification", def: "Phone's default sound", mine: "From my files", pick: "Choose a file", change: "Change", test: "Play a test", set: "Reminder sound changed", big: "This file is too big (30 MB max)", fail: "Couldn't use this file" },
+  ar: { tone: "صوت التذكير", sm: "يُشغَّل مرة واحدة ويتوقف عند إغلاق الإشعار", def: "صوت الهاتف الافتراضي", mine: "من ملفاتي", pick: "اختر ملفًا", change: "تغيير", test: "تشغيل تجريبي", set: "تم تغيير صوت التذكير", big: "الملف كبير جدًا (الحد ٣٠ ميغابايت)", fail: "تعذّر استخدام هذا الملف" },
+  tr: { tone: "Hatırlatma sesi", sm: "Bir kez çalar, bildirimi kapatınca durur", def: "Telefonun varsayılan sesi", mine: "Dosyalarımdan", pick: "Dosya seç", change: "Değiştir", test: "Deneme çal", set: "Hatırlatma sesi değişti", big: "Dosya çok büyük (en fazla 30 MB)", fail: "Bu dosya kullanılamadı" },
+  es: { tone: "Sonido del recordatorio", sm: "Suena una vez y se detiene al cerrar el aviso", def: "Sonido predeterminado del móvil", mine: "De mis archivos", pick: "Elegir archivo", change: "Cambiar", test: "Probar", set: "Sonido del recordatorio cambiado", big: "El archivo es demasiado grande (máx. 30 MB)", fail: "No se pudo usar este archivo" },
+  fr: { tone: "Son du rappel", sm: "Joué une fois, s'arrête quand tu fermes la notification", def: "Son par défaut du téléphone", mine: "Depuis mes fichiers", pick: "Choisir un fichier", change: "Changer", test: "Écouter un essai", set: "Son du rappel modifié", big: "Fichier trop volumineux (30 Mo max)", fail: "Impossible d'utiliser ce fichier" },
+  de: { tone: "Erinnerungston", sm: "Spielt einmal und stoppt, wenn du die Mitteilung schließt", def: "Standardton des Handys", mine: "Aus meinen Dateien", pick: "Datei wählen", change: "Ändern", test: "Probe abspielen", set: "Erinnerungston geändert", big: "Die Datei ist zu groß (max. 30 MB)", fail: "Diese Datei kann nicht verwendet werden" },
+  ru: { tone: "Звук напоминания", sm: "Играет один раз и замолкает, когда закрываешь уведомление", def: "Стандартный звук телефона", mine: "Из моих файлов", pick: "Выбрать файл", change: "Изменить", test: "Прослушать", set: "Звук напоминания изменён", big: "Файл слишком большой (до 30 МБ)", fail: "Не удалось использовать этот файл" },
+  pt: { tone: "Som do lembrete", sm: "Toca uma vez e para quando você fecha a notificação", def: "Som padrão do celular", mine: "Dos meus arquivos", pick: "Escolher arquivo", change: "Trocar", test: "Tocar teste", set: "Som do lembrete alterado", big: "Arquivo grande demais (máx. 30 MB)", fail: "Não foi possível usar este arquivo" },
+  it: { tone: "Suono del promemoria", sm: "Suona una volta e si ferma quando chiudi la notifica", def: "Suono predefinito del telefono", mine: "Dai miei file", pick: "Scegli un file", change: "Cambia", test: "Ascolta una prova", set: "Suono del promemoria cambiato", big: "File troppo grande (max 30 MB)", fail: "Impossibile usare questo file" },
+  zh: { tone: "提醒铃声", sm: "播放一次，关闭通知即停止", def: "手机默认铃声", mine: "来自我的文件", pick: "选择文件", change: "更换", test: "试听", set: "提醒铃声已更换", big: "文件太大（最多 30 MB）", fail: "无法使用此文件" },
+  ja: { tone: "リマインダーの音", sm: "1回だけ鳴り、通知を閉じると止まります", def: "スマホの標準の音", mine: "自分のファイルから", pick: "ファイルを選ぶ", change: "変更", test: "試しに鳴らす", set: "リマインダーの音を変更しました", big: "ファイルが大きすぎます（最大30MB）", fail: "このファイルは使えません" },
+  ko: { tone: "알림 소리", sm: "한 번 울리고 알림을 닫으면 멈춰요", def: "휴대폰 기본 소리", mine: "내 파일에서", pick: "파일 선택", change: "변경", test: "미리 듣기", set: "알림 소리를 바꿨어요", big: "파일이 너무 커요 (최대 30MB)", fail: "이 파일은 사용할 수 없어요" },
+  hi: { tone: "रिमाइंडर की आवाज़", sm: "एक बार बजती है, सूचना हटाने पर रुक जाती है", def: "फ़ोन की डिफ़ॉल्ट आवाज़", mine: "मेरी फ़ाइलों से", pick: "फ़ाइल चुनें", change: "बदलें", test: "सुनकर देखें", set: "रिमाइंडर की आवाज़ बदल गई", big: "फ़ाइल बहुत बड़ी है (अधिकतम 30 MB)", fail: "यह फ़ाइल इस्तेमाल नहीं हो सकी" },
+  ur: { tone: "یاددہانی کی آواز", sm: "ایک بار بجتی ہے، اطلاع ہٹانے پر رک جاتی ہے", def: "فون کی ڈیفالٹ آواز", mine: "میری فائلوں سے", pick: "فائل چنیں", change: "بدلیں", test: "سن کر دیکھیں", set: "یاددہانی کی آواز بدل گئی", big: "فائل بہت بڑی ہے (زیادہ سے زیادہ 30 MB)", fail: "یہ فائل استعمال نہیں ہو سکی" },
+  id: { tone: "Suara pengingat", sm: "Diputar sekali dan berhenti saat notifikasi ditutup", def: "Suara bawaan ponsel", mine: "Dari file saya", pick: "Pilih file", change: "Ganti", test: "Putar uji", set: "Suara pengingat diganti", big: "File terlalu besar (maks. 30 MB)", fail: "File ini tidak bisa dipakai" }
+};
+// the phone app keeps the chosen file itself; the page only shows its name
+const toneApi = () => window.AndroidBridge && typeof AndroidBridge.pickSound === "function";
+const toneName = () => { try { return toneApi() ? (AndroidBridge.getSoundName() || "") : ""; } catch (e) { return ""; } };
+window.__soundPicked = (res) => {
+  const t = TONE_T[state.lang] || TONE_T.en;
+  if (res === "ok") toast(t.set); else if (res === "big") toast(t.big); else if (res === "fail") toast(t.fail);
+  if (state.route.name === "setsub" && state.route.id === "notif") render();
+};
+
 const snoozeOn = () => state.settings.snooze !== false;
 const snoozeMin = () => state.settings.snoozeMin || 10;
 
@@ -1508,6 +1536,13 @@ VIEWS.setsub = () => {
     h += sRow(c.nTasks, "", tog("tasks", nf.tasks !== false)) +
       sRow(c.nMorning, "", (nf.morning ? `<input type="time" class="pill" data-chg="morningAt" value="${esc(nf.morningAt || "08:00")}">` : "") + tog("morning", !!nf.morning)) +
       sRow(c.nSound, "", tog("sound", nf.sound !== false));
+    if (nf.sound !== false && toneApi()) {
+      const t = TONE_T[state.lang] || TONE_T.en, nm = toneName();
+      h += `<div class="sgrp">${esc(t.tone)}</div><div class="ssm spad">${esc(t.sm)}</div><div class="langlist">` +
+        sPick("toneDefault", "d", !nm, t.def) +
+        sPick("tonePick", "m", !!nm, t.mine, nm || t.pick) + `</div>` +
+        sRow(t.test, nm || t.def, `<button type="button" class="pill" data-act="toneTest" aria-label="${esc(t.test)}">▶</button>`);
+    }
   } else if (k === "remind") {
     h += sRow(s.remLb, s.remSm, `<button type="button" class="pill" data-act="setRemind" aria-pressed="${x.remOn}">${esc(x.remOn ? s.on : s.off)}</button>`);
     h += `<div class="sgrp">${esc(c.lead)}</div><div class="langlist">` + [0, 5, 15, 30].map(m => sPick("setLead", m, x.lead === m, m ? c.lMin(num(m)) : c.l0)).join("") + `</div>`;
@@ -1729,6 +1764,9 @@ function removeTasks(ids, msg) {
 function findList(id) { return state.lists.find(l => l.id === id); }
 
 const ACT = {
+  tonePick: () => { try { AndroidBridge.pickSound(); } catch (e) {} },
+  toneDefault: () => { try { AndroidBridge.resetSound(); } catch (e) {} render(); },
+  toneTest: () => { try { AndroidBridge.testSound((TONE_T[state.lang] || TONE_T.en).tone); } catch (e) {} },
   go: (el) => go(el.dataset.to),
   back: () => back(),
   lang: (el) => { if (!T[el.dataset.lang]) return; state.lang = el.dataset.lang; lsSet("todo.lang", state.lang); state.calMonth = null; render(); },

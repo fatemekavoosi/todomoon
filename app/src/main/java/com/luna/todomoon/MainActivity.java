@@ -2,7 +2,10 @@ package com.luna.todomoon;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.NotificationManager;
+import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.webkit.JavascriptInterface;
@@ -76,6 +79,18 @@ public class MainActivity extends Activity {
         if (liveSteps == null) liveSteps = Steps.listen(this);
     }
 
+    /** The audio file the user picked for reminders comes back here. */
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != Sound.PICK || result != RESULT_OK || data == null || data.getData() == null) return;
+        Uri src = data.getData();
+        new Thread(() -> {
+            String res = Sound.save(getApplicationContext(), src);
+            runOnUiThread(() -> web.evaluateJavascript("window.__soundPicked && window.__soundPicked('" + res + "')", null));
+        }).start();
+    }
+
     @Override
     public void onBackPressed() {
         // let the page go back between its own pages first; leave the app only from Home
@@ -96,6 +111,33 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public int getStepsToday() {
             return Steps.today(MainActivity.this);
+        }
+
+        /** Name of the reminder sound picked from the user's files ("" = the phone's default sound). */
+        @JavascriptInterface
+        public String getSoundName() {
+            return Sound.name(MainActivity.this);
+        }
+
+        /** Opens the phone's file picker for audio files; no storage permission is needed. */
+        @JavascriptInterface
+        public void pickSound() {
+            runOnUiThread(() -> Sound.pick(MainActivity.this));
+        }
+
+        @JavascriptInterface
+        public void resetSound() {
+            Sound.reset(MainActivity.this);
+        }
+
+        /** Posts a sample reminder so the user can hear the current sound. */
+        @JavascriptInterface
+        public void testSound(String title) {
+            NotificationManager nm = getSystemService(NotificationManager.class);
+            nm.notify(900002, Notify.builder(MainActivity.this, true)
+                    .setContentTitle("todomoon")
+                    .setContentText(title)
+                    .build());
         }
     }
 }
