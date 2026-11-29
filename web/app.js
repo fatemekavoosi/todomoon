@@ -1436,6 +1436,50 @@ const SNOOZE_T = {
   ur: { snooze: "اسنوز", snoozeSm: "یاددہانی پر «بعد میں یاد دلائیں» بٹن", snoozeFor: "کتنی دیر بعد", later: (n) => `${n} منٹ بعد` },
   id: { snooze: "Tunda", snoozeSm: "Tombol “ingatkan nanti” pada pengingat", snoozeFor: "Tunda selama", later: (n) => `${n} menit lagi` }
 };
+/* home-screen widgets (Settings › Widget): three separate widgets, each can be put on the home screen */
+const WADD_T = {
+  fa: { sm: "یک ویجت انتخاب کن و روی صفحه‌ی گوشی بگذار؛ هر چندتا که بخواهی.", add: "افزودن به صفحه‌ی گوشی", tick: "روی هر کار در ویجت بزن تا تیک بخورد.", hint: "یا روی یک جای خالی صفحه‌ی گوشی انگشتت را نگه دار، «ویجت‌ها» را بزن و todomoon را پیدا کن." },
+  en: { sm: "Pick a widget and put it on your home screen. Add as many as you like.", add: "Add to home screen", tick: "Tap a task on the widget to tick it.", hint: "Or long-press an empty spot on your home screen, tap Widgets and find todomoon." },
+  ar: { sm: "اختر أداة وضعها على شاشتك الرئيسية، وأضف منها ما تشاء.", add: "إضافة إلى الشاشة الرئيسية", tick: "اضغط على مهمة في الأداة لتحديدها كمنجزة.", hint: "أو اضغط مطولًا على مكان فارغ في الشاشة الرئيسية، ثم «الأدوات» وابحث عن todomoon." },
+  tr: { sm: "Bir widget seç ve ana ekranına koy. İstediğin kadar ekleyebilirsin.", add: "Ana ekrana ekle", tick: "Widget'taki bir göreve dokunarak işaretle.", hint: "Ya da ana ekranda boş bir yere uzun bas, Widget'lar'a dokun ve todomoon'u bul." },
+  es: { sm: "Elige un widget y ponlo en tu pantalla de inicio. Añade los que quieras.", add: "Añadir a la pantalla de inicio", tick: "Toca una tarea en el widget para marcarla.", hint: "O mantén pulsado un espacio vacío de la pantalla de inicio, toca Widgets y busca todomoon." },
+  fr: { sm: "Choisis un widget et place-le sur ton écran d'accueil. Ajoutes-en autant que tu veux.", add: "Ajouter à l'écran d'accueil", tick: "Touche une tâche sur le widget pour la cocher.", hint: "Ou appuie longuement sur un espace vide de l'écran d'accueil, touche Widgets et cherche todomoon." },
+  de: { sm: "Wähle ein Widget und leg es auf deinen Startbildschirm. So viele du willst.", add: "Zum Startbildschirm hinzufügen", tick: "Tippe auf eine Aufgabe im Widget, um sie abzuhaken.", hint: "Oder halte eine freie Stelle auf dem Startbildschirm gedrückt, tippe auf Widgets und suche todomoon." },
+  ru: { sm: "Выбери виджет и поставь его на главный экран. Сколько угодно.", add: "Добавить на главный экран", tick: "Нажми на задачу в виджете, чтобы отметить её.", hint: "Или удерживай пустое место на главном экране, нажми «Виджеты» и найди todomoon." },
+  pt: { sm: "Escolha um widget e coloque na tela inicial. Adicione quantos quiser.", add: "Adicionar à tela inicial", tick: "Toque numa tarefa no widget para marcá-la.", hint: "Ou toque e segure um espaço vazio da tela inicial, toque em Widgets e procure todomoon." },
+  it: { sm: "Scegli un widget e mettilo nella schermata Home. Aggiungine quanti vuoi.", add: "Aggiungi alla schermata Home", tick: "Tocca un'attività nel widget per spuntarla.", hint: "Oppure tieni premuto uno spazio vuoto della Home, tocca Widget e cerca todomoon." },
+  zh: { sm: "选择一个小组件放到主屏幕上，想放几个都行。", add: "添加到主屏幕", tick: "点按小组件上的任务即可打勾。", hint: "也可以长按主屏幕空白处，点按“小组件”，找到 todomoon。" },
+  ja: { sm: "ウィジェットを選んでホーム画面に置けます。いくつでも追加できます。", add: "ホーム画面に追加", tick: "ウィジェットのタスクをタップするとチェックできます。", hint: "ホーム画面の空いた所を長押しして「ウィジェット」から todomoon を探すこともできます。" },
+  ko: { sm: "위젯을 골라 홈 화면에 놓으세요. 원하는 만큼 추가할 수 있어요.", add: "홈 화면에 추가", tick: "위젯의 할 일을 누르면 체크돼요.", hint: "또는 홈 화면 빈 곳을 길게 누르고 ‘위젯’에서 todomoon을 찾으세요." },
+  hi: { sm: "कोई विजेट चुनें और होम स्क्रीन पर लगाएँ। जितने चाहें उतने।", add: "होम स्क्रीन पर जोड़ें", tick: "विजेट पर किसी काम को टैप करके टिक करें।", hint: "या होम स्क्रीन की खाली जगह को देर तक दबाएँ, विजेट टैप करें और todomoon ढूँढें।" },
+  ur: { sm: "کوئی ویجیٹ چنیں اور ہوم اسکرین پر لگائیں، جتنے چاہیں۔", add: "ہوم اسکرین پر شامل کریں", tick: "ویجیٹ پر کسی کام کو چھو کر ٹک کریں۔", hint: "یا ہوم اسکرین کی خالی جگہ دبائے رکھیں، ویجیٹس چھوئیں اور todomoon تلاش کریں۔" },
+  id: { sm: "Pilih widget dan taruh di layar utama. Tambahkan sebanyak yang kamu mau.", add: "Tambah ke layar utama", tick: "Ketuk tugas di widget untuk mencentangnya.", hint: "Atau tekan lama tempat kosong di layar utama, ketuk Widget, lalu cari todomoon." }
+};
+const pinApi = () => { try { return window.AndroidBridge && typeof AndroidBridge.canPinWidget === "function" && AndroidBridge.canPinWidget(); } catch (e) { return false; } };
+
+/* tasks ticked on the phone's widget: Android queues them, the page applies them with the right day and stats */
+function setDoneOn(x, k, want, at) {
+  if (doneOn(x, k) === want) return;
+  if (isRep(x)) {
+    x.doneOn = x.doneOn || {};
+    if (want) { x.doneOn[k] = true; histAdd(k, x.cat, 1); x.reminded = k; } else { delete x.doneOn[k]; histAdd(k, x.cat, -1); }
+  } else if (want) { x.done = true; x.doneAt = at || Date.now(); histAdd(k, x.cat, 1); x.reminded = k; }
+  else { histAdd(x.doneAt ? dayKey(new Date(x.doneAt)) : k, x.cat, -1); x.done = false; x.doneAt = null; }
+  if (state.remindId === x.id) state.remindId = null;
+}
+function pullWidget(quiet) {
+  try {
+    if (!window.AndroidBridge || typeof AndroidBridge.takeWidgetToggles !== "function") return false;
+    const list = JSON.parse(AndroidBridge.takeWidgetToggles() || "[]");
+    if (!Array.isArray(list) || !list.length) return false;
+    list.forEach(o => { const x = state.tasks.find(y => String(y.id) === String(o.id)); if (x && o.day) setDoneOn(x, o.day, !!o.done, o.at); });
+    logToday();
+    if (!quiet) changed();
+    return true;
+  } catch (e) { return false; }
+}
+window.__widgetSync = () => pullWidget(false);
+
 /* reminder sound from the user's own files (Settings › Notifications; Android app only) */
 const TONE_T = {
   fa: { tone: "صدای یادآور", sm: "یک بار پخش می‌شود و با بستن اعلان قطع می‌شود", def: "صدای پیش‌فرض گوشی", mine: "از فایل‌های من", pick: "انتخاب فایل", change: "تغییر", test: "پخش آزمایشی", set: "صدای یادآور عوض شد", big: "این فایل خیلی بزرگ است (حداکثر ۳۰ مگابایت)", fail: "این فایل قابل استفاده نیست" },
@@ -1472,18 +1516,24 @@ function widgetPreview(kind) {
   const l = L(), t = today();
   let inner = "";
   if (kind === "today") {
-    const items = state.tasks.filter(x => dueOn(x, t)).sort(byTime).slice(0, 3);
-    inner = `<div class="wg-t">${esc(l.todayTitle)}</div>` + (items.length ? items.map(x => `<div class="wg-r${doneOn(x, t) ? " done" : ""}"><i></i><span>${esc(x.text)}</span></div>`).join("") : `<div class="wg-r"><span>${esc(l.noneToday)}</span></div>`);
+    // like the phone widget: open tasks first, then the ticked ones, with a done/total count
+    const all = state.tasks.filter(x => dueOn(x, t)).sort(byTime);
+    const open = all.filter(x => !doneOn(x, t)), fin = all.filter(x => doneOn(x, t)), items = open.concat(fin).slice(0, 4);
+    inner = `<div class="wg-head"><span class="wg-t">${esc(l.todayTitle)}</span>${all.length ? `<span class="wg-n">${esc(num(fin.length))}/${esc(num(all.length))}</span>` : ""}</div>` +
+      (items.length ? items.map(x => `<div class="wg-r${doneOn(x, t) ? " done" : ""}"><i></i><span>${esc(x.text)}</span></div>`).join("") : `<div class="wg-r"><span>${esc(l.noneToday)}</span></div>`);
   } else if (kind === "count") {
     const e = state.events.map(e => ({ e, k: nextOccur(e) })).filter(o => o.k >= t).sort((a, b) => a.k < b.k ? -1 : 1)[0];
     inner = e ? `<div class="wg-t">${esc(e.e.title)}</div><div class="wg-big">${num(diffDays(t, e.k))}</div><div class="wg-r"><span>${esc(l.cd.left)}</span></div>` : `<div class="wg-t">${esc(l.countdowns)}</div><div class="wg-r"><span>${esc(l.cd.empty)}</span></div>`;
   } else {
-    // steps: a small ring with today's count, like the step counter on Home
+    // steps: today's count and a progress bar, like the phone widget
     const sp = STEP_T[state.lang] || STEP_T.en, steps = state.steps[t] || 0, goal = state.settings.stepGoal || STEP_GOAL;
-    const R = 30, C = 2 * Math.PI * R, fr = Math.min(1, steps / goal);
-    inner = `<div class="wg-t">${esc(sp.title)}</div><div class="wg-steps"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="${R}" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="7"/><circle cx="38" cy="38" r="${R}" fill="none" stroke="var(--lav)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(fr * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 38 38)"/></svg><div><div class="wg-big" style="font-size:30px">${esc(num(steps))}</div><div class="wg-r"><span>${esc(sp.of(num(goal)))}</span></div></div></div>`;
+    const fr = Math.min(1, steps / goal);
+    inner = `<div class="wg-t">${esc(sp.title)}</div><div class="wg-steps"><span class="wg-big">${esc(num(steps))}</span><span class="wg-of">${esc(sp.of(num(goal)))}</span></div><div class="wg-bar"><i style="width:${(fr * 100).toFixed(1)}%"></i></div>`;
   }
-  return `<div class="wg"><div class="wg-card">${inner}</div></div>`;
+  // the mint notepad: spiral rings on top and a sparkle in the corner
+  const rings = `<svg class="wg-rings" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true">${[22, 50, 78].map(x => `<path d="M${x} 13 V4 Q${x} -1 ${x + 4} 0" fill="none" stroke="#071612" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join("")}</svg>`;
+  const spark = `<svg class="wg-spark" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10Q1.2-1.2 10 0Q1.2 1.2 0 10Q-1.2 1.2-10 0Q-1.2-1.2 0-10Z" fill="#071612"/></svg>`;
+  return `<div class="wg"><div class="wg-card">${rings}${spark}${inner}</div></div>`;
 }
 
 /* settings: a bone-white list. Language, widget, notifications, reminder and theme each open their own page (route "setsub")
@@ -1507,7 +1557,7 @@ VIEWS.settings = () => {
   let h = `<header class="shead"><h1 class="ptitle">${esc(s.title)}</h1></header><div class="slist">`;
   h += `<div class="sgrp">${esc(s.lang)}</div>` + sLink("lang", s.lang, s.langSm, LANGS.find(z => z[0] === state.lang)[1]);
   h += `<div class="sgrp">${esc(c.cust)}</div>`;
-  h += sLink("widget", c.widget, c.widgetSm, x.wNames[x.wid]);
+  h += sLink("widget", c.widget, (WADD_T[state.lang] || WADD_T.en).sm, num(Object.keys(x.wNames).length));
   h += sLink("notif", c.notif, c.notifSm, x.nf.tasks === false ? s.off : s.on);
   h += sLink("remind", c.remind, s.remSm, x.remOn ? (x.lead ? c.lMin(num(x.lead)) : c.l0) : s.off);
   h += sLink("theme", c.theme, c.themeSm, x.thNames[x.theme]);
@@ -1530,8 +1580,15 @@ VIEWS.setsub = () => {
       return `<button type="button" class="lrow${on ? " on" : ""}" data-act="lang" data-lang="${code}" aria-pressed="${on}" lang="${code}"><span class="ln">${esc(name)}</span><span class="le">${esc(en)}</span>${on ? `<span class="lck">${CHECK_SVG}</span>` : ""}</button>`;
     }).join("") + `</div>`;
   } else if (k === "widget") {
-    h += `<div class="ssm spad">${esc(c.widgetSm)}</div>${widgetPreview(x.wid)}<div class="langlist">` +
-      Object.keys(x.wNames).map(w => sPick("setWidget", w, x.wid === w, x.wNames[w])).join("") + `</div>`;
+    // three widgets, each with a preview and (in the phone app) a button that places it on the home screen
+    const wa = WADD_T[state.lang] || WADD_T.en, canPin = pinApi();
+    h += `<div class="ssm spad">${esc(wa.sm)}</div>`;
+    Object.keys(x.wNames).forEach(w => {
+      h += `<div class="sgrp">${esc(x.wNames[w])}</div>${widgetPreview(w)}`;
+      if (w === "today") h += `<div class="ssm spad">${esc(wa.tick)}</div>`;
+      if (canPin) h += `<div class="spad"><button type="button" class="pill wadd" data-act="pinWidget" data-v="${w}">${esc(wa.add)}</button></div>`;
+    });
+    h += `<div class="ssm spad">${esc(wa.hint)}</div>`;
   } else if (k === "notif") {
     h += sRow(c.nTasks, "", tog("tasks", nf.tasks !== false)) +
       sRow(c.nMorning, "", (nf.morning ? `<input type="time" class="pill" data-chg="morningAt" value="${esc(nf.morningAt || "08:00")}">` : "") + tog("morning", !!nf.morning)) +
@@ -1764,6 +1821,7 @@ function removeTasks(ids, msg) {
 function findList(id) { return state.lists.find(l => l.id === id); }
 
 const ACT = {
+  pinWidget: (el) => { try { AndroidBridge.pinWidget(el.dataset.v); } catch (e) {} },
   tonePick: () => { try { AndroidBridge.pickSound(); } catch (e) {} },
   toneDefault: () => { try { AndroidBridge.resetSound(); } catch (e) {} render(); },
   toneTest: () => { try { AndroidBridge.testSound((TONE_T[state.lang] || TONE_T.en).tone); } catch (e) {} },
@@ -2120,6 +2178,7 @@ function useLocal() {
     if (raw) applyBody(JSON.parse(raw));
     else { const old = lsGet("todo.tasks"); applyBody(old ? { tasks: JSON.parse(old) } : null); }
   } catch (e) { applyBody(null); }
+  if (pullWidget(true)) lsSet("todo.state", snapshotBody());
   logToday(); pullSteps(); render(); checkReminders(); syncNative();
 }
 async function init() {

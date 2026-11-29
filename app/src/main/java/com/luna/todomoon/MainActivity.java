@@ -66,6 +66,8 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         startSteps();
+        // pick up tasks ticked on the widget while the app was in the background
+        web.evaluateJavascript("window.__widgetSync && window.__widgetSync()", null);
     }
 
     @Override
@@ -111,6 +113,24 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public int getStepsToday() {
             return Steps.today(MainActivity.this);
+        }
+
+        /** Tasks ticked on the widget since the page last looked, as a JSON array; clears the list. */
+        @JavascriptInterface
+        public String takeWidgetToggles() {
+            return TodoWidget.takeQueue(MainActivity.this);
+        }
+
+        /** Can this phone's launcher place a widget straight from the app? */
+        @JavascriptInterface
+        public boolean canPinWidget() {
+            return TodoWidget.canPin(MainActivity.this);
+        }
+
+        /** Asks the launcher to place a widget ("today", "count" or "steps") on the home screen. */
+        @JavascriptInterface
+        public boolean pinWidget(String kind) {
+            return TodoWidget.pin(MainActivity.this, kind);
         }
 
         /** Name of the reminder sound picked from the user's files ("" = the phone's default sound). */

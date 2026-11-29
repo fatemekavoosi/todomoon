@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Today's tasks" widget: the notepad is one picture behind, the title and each task row are their own
+     pictures (drawn in the app's fonts) so every row can be tapped to tick that task. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="fitXY" android:contentDescription="@null" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:paddingLeft="12dp" android:paddingRight="12dp"
+        android:paddingTop="20dp" android:paddingBottom="8dp">
+
+        <ImageView android:id="@+id/w_head" android:layout_width="match_parent" android:layout_height="38dp"
+            android:scaleType="fitCenter" android:contentDescription="@string/w_today" />
+
+        <FrameLayout android:id="@+id/w_row0" android:layout_width="match_parent" android:layout_height="30dp">
+            <ImageView android:id="@+id/w_img0" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/w_row1" android:layout_width="match_parent" android:layout_height="30dp">
+            <ImageView android:id="@+id/w_img1" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/w_row2" android:layout_width="match_parent" android:layout_height="30dp">
+            <ImageView android:id="@+id/w_img2" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/w_row3" android:layout_width="match_parent" android:layout_height="30dp">
+            <ImageView android:id="@+id/w_img3" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/w_row4" android:layout_width="match_parent" android:layout_height="30dp">
+            <ImageView android:id="@+id/w_img4" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/w_row5" android:layout_width="match_parent" android:layout_height="30dp">
+            <ImageView android:id="@+id/w_img5" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/w_row6" android:layout_width="match_parent" android:layout_height="30dp">
+            <ImageView android:id="@+id/w_img6" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/w_row7" android:layout_width="match_parent" android:layout_height="30dp">
+            <ImageView android:id="@+id/w_img7" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null" />
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

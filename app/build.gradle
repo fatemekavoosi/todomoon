@@ -19,8 +19,8 @@ android {
         targetSdk 34
         // To release a new version: raise versionCode by 1 and change versionName.
         // GitHub Actions then builds the APK and publishes a release "v<versionName>".
-        versionCode 2
-        versionName "1.1"
+        versionCode 3
+        versionName "1.2"
     }
 
     signingConfigs {

@@ -38,12 +38,24 @@
             </intent-filter>
         </receiver>
 
-        <!-- home-screen widget -->
-        <receiver android:name=".TodoWidget" android:exported="true" android:label="todomoon">
+        <!-- home-screen widgets, each its own entry in the phone's widget list -->
+        <receiver android:name=".TodoWidget" android:exported="true" android:label="@string/w_today">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/todo_widget" />
+        </receiver>
+        <receiver android:name=".CountWidget" android:exported="true" android:label="@string/w_count">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/count_widget" />
+        </receiver>
+        <receiver android:name=".StepsWidget" android:exported="true" android:label="@string/w_steps">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/steps_widget" />
         </receiver>
 
         <!-- serves the reminder sound picked from the user's files to the system's notification player -->

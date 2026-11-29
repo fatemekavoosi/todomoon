@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_today">todomoon · Today\'s tasks</string>
+    <string name="w_count">todomoon · Countdown</string>
+    <string name="w_steps">todomoon · Steps</string>
+    <string name="w_today_desc">Today\'s tasks. Tap a task to tick it.</string>
+    <string name="w_count_desc">Days left until your next countdown.</string>
+    <string name="w_steps_desc">Today\'s steps and your daily goal.</string>
+</resources>

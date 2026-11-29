@@ -457,15 +457,25 @@ html[dir="rtl"] .maker { text-align: right; }
 .crow > span:first-child { flex: 1; }
 .crow.col { flex-direction: column; align-items: stretch; }
 .wg { display: flex; justify-content: center; padding: 6px 0; }
-.wg-card { width: 220px; min-height: 140px; border-radius: 22px; padding: 14px 16px; background: linear-gradient(160deg, var(--band-2), var(--band)); color: var(--on-dark); box-shadow: 0 8px 20px rgba(13,43,54,.3); display: flex; flex-direction: column; gap: 6px; }
-.wg-t { font-size: 16px; color: var(--moonglow); }
-.wg-r { display: flex; align-items: center; gap: 8px; font-size: 13px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.wg-r i { width: 12px; height: 12px; border: 1.5px solid var(--lav); border-radius: 3px; flex: none; }
-.wg-r.done i { background: var(--lav); }
-.wg-r.done span { text-decoration: line-through; opacity: .6; }
-.wg-big { font-size: 46px; line-height: 1; color: var(--on-dark); }
-.wg-steps { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
-.wg-steps svg { width: 64px; height: 64px; flex: none; }
+/* preview of the phone widget: the same mint notepad, black ink and app fonts */
+.wg { padding: 18px 0 6px; }
+.wg-card { position: relative; width: 236px; min-height: 140px; border-radius: 18px; padding: 16px 18px 14px; background: linear-gradient(180deg, #64C498, #4FA880); color: #071612; border: 3px solid #071612; display: flex; flex-direction: column; gap: 5px; font-family: var(--f-disp); }
+.wg-rings { position: absolute; left: 0; right: 0; top: -13px; width: 100%; height: 22px; overflow: visible; }
+.wg-spark { position: absolute; top: 12px; inset-inline-end: 14px; width: 14px; height: 14px; }
+.wg-head { display: flex; align-items: baseline; justify-content: space-between; padding-inline-end: 22px; gap: 8px; }
+.wg-t { font-size: 20px; color: #071612; line-height: 1.2; }
+.wg-n { font-size: 16px; }
+.wg-r { display: flex; align-items: center; gap: 9px; font-size: 15px; overflow: hidden; white-space: nowrap; }
+.wg-r span { overflow: hidden; text-overflow: ellipsis; }
+.wg-r i { position: relative; width: 14px; height: 14px; border: 2.2px solid #071612; border-radius: 4px; flex: none; }
+.wg-r.done i { background: #071612; }
+.wg-r.done i::after { content: ""; position: absolute; left: 3px; top: 0; width: 4px; height: 7px; border: solid #64C498; border-width: 0 2px 2px 0; transform: rotate(40deg); }
+.wg-r.done span { text-decoration: line-through; text-decoration-thickness: 2px; opacity: .55; }
+.wg-big { font-size: 46px; line-height: 1; color: #071612; }
+.wg-steps { display: flex; align-items: baseline; gap: 10px; margin-top: 4px; }
+.wg-of { font-size: 15px; opacity: .8; }
+.wg-bar { height: 11px; border: 2.2px solid #071612; border-radius: 99px; margin-top: 8px; overflow: hidden; }
+.wg-bar i { display: block; height: 100%; background: #071612; border-radius: 99px; }
 .wg-moons { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-top: 6px; }
 .wg-moons svg { width: 100%; height: auto; }
 .swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }

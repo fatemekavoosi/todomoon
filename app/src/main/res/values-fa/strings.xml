@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_today">todomoon · کارهای امروز</string>
+    <string name="w_count">todomoon · روزشمار</string>
+    <string name="w_steps">todomoon · قدم‌شمار</string>
+    <string name="w_today_desc">کارهای امروز. روی هر کار بزن تا تیک بخورد.</string>
+    <string name="w_count_desc">روزهای مانده تا روزشمار بعدی.</string>
+    <string name="w_steps_desc">قدم‌های امروز و هدف روزانه.</string>
+</resources>
