@@ -1775,6 +1775,36 @@ function go(name, id) {
 }
 function back() { state.route = state.prev.pop() || { name: "home" }; if (state.route.name === "task" && !curTask()) state.route = { name: "tasks" }; render(); }
 
+/* ---------- sparkle burst when a task is ticked ---------- */
+// little stars and dots pop out of the checkbox, fly outwards and fade, with a soft ring and a bounce of the box
+function sparkBurst(from) {
+  const r = from.getBoundingClientRect(); if (!r.width || !from.animate) return;
+  const layer = document.createElement("div");
+  layer.className = "burst";
+  layer.style.left = (r.left + r.width / 2) + "px"; layer.style.top = (r.top + r.height / 2) + "px";
+  document.body.appendChild(layer);
+  const cols = ["#FFD86B", "#F6C25A", "#E8A93A", "#FFE9A8", "#F2B84B"];   // gold only
+  const ring = document.createElement("b"); layer.appendChild(ring);
+  ring.animate([{ transform: "translate(-50%,-50%) scale(.3)", opacity: .9 }, { transform: "translate(-50%,-50%) scale(2.4)", opacity: 0 }], { duration: 520, easing: "cubic-bezier(.2,.8,.3,1)" });
+  const N = 14;
+  for (let i = 0; i < N; i++) {
+    const p = document.createElement("i"), star = i % 2 === 0, size = star ? 9 + Math.random() * 6 : 4 + Math.random() * 3;
+    if (star) p.className = "st";
+    p.style.width = p.style.height = size + "px";
+    p.style.background = cols[i % cols.length];
+    layer.appendChild(p);
+    const ang = (i / N) * Math.PI * 2 + Math.random() * 0.45, dist = 24 + Math.random() * 30;
+    const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist, rot = (Math.random() - .5) * 240;
+    p.animate([
+      { transform: "translate(-50%,-50%) scale(.2)", opacity: 1, easing: "cubic-bezier(.15,.85,.3,1)" },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1) rotate(${rot * .6}deg)`, opacity: 1, offset: .45, easing: "ease-in" },
+      { transform: `translate(calc(-50% + ${dx * 1.2}px), calc(-50% + ${dy * 1.2 + 12}px)) scale(.3) rotate(${rot}deg)`, opacity: 0 }
+    ], { duration: 900 + Math.random() * 300, fill: "forwards" });
+  }
+  from.animate([{ transform: "scale(1)" }, { transform: "scale(1.3)", offset: .35 }, { transform: "scale(.92)", offset: .7 }, { transform: "scale(1)" }], { duration: 420, easing: "ease-out" });
+  setTimeout(() => layer.remove(), 1400);
+}
+
 /* ---------- toasts with undo ---------- */
 function toast(msg, undoFn, onExpire) {
   if (toastExpire) { const f = toastExpire; toastExpire = null; f(); }
@@ -1835,6 +1865,7 @@ const ACT = {
     const x = state.tasks.find(y => y.id === el.dataset.id); if (!x) return;
     const li = el.closest("li[data-row]");
     const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!isDone(x) && !reduce) sparkBurst(el);
     if (isDone(x) || !li || reduce || li.classList.contains("striking")) { toggleTask(x); return; }
     li.classList.add("striking");
     setTimeout(() => {

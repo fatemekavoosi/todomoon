@@ -43,7 +43,7 @@ public class TodoWidget extends AppWidgetProvider {
     private static final int[] ROWS = { R.id.w_row0, R.id.w_row1, R.id.w_row2, R.id.w_row3, R.id.w_row4, R.id.w_row5, R.id.w_row6, R.id.w_row7 };
     private static final int[] IMGS = { R.id.w_img0, R.id.w_img1, R.id.w_img2, R.id.w_img3, R.id.w_img4, R.id.w_img5, R.id.w_img6, R.id.w_img7 };
     // layout sizes in dp (match res/layout/widget_tasks.xml)
-    private static final int PAD_SIDE = 12, PAD_TOP = 20, PAD_BOTTOM = 8, HEAD_H = 38, ROW_H = 30;
+    private static final int PAD_SIDE = 12, PAD_TOP = 20, PAD_BOTTOM = 8, HEAD_H = 42, ROW_H = 34;
     private static Typeface chewy, lalezar;
 
     /** Which widget this provider draws: "today", "count" or "steps". */
@@ -192,10 +192,10 @@ public class TodoWidget extends AppWidgetProvider {
         int innerW = Math.max(60, wDp - 2 * PAD_SIDE);
         Bitmap head = blank(innerW, HEAD_H, scale);
         D h = new D(new Canvas(head), scale, head.getWidth(), head.getHeight(), fa);
-        float titleSize = h.u(23), base = h.u(27);
+        float titleSize = h.u(26), base = h.u(30);
         h.text(fa ? "کارهای امروز" : "Today", h.u(8), base, titleSize, 1f, h.W * 0.6f, false);
         // the count ends before the sparkle in the corner
-        if (total > 0) h.text(h.n(done.size()) + "/" + h.n(total), h.W - h.u(26), base, h.u(19), 1f, h.W * 0.3f, true);
+        if (total > 0) h.text(h.n(done.size()) + "/" + h.n(total), h.W - h.u(26), base, h.u(21), 1f, h.W * 0.3f, true);
         v.setImageViewBitmap(R.id.w_head, head);
 
         int fit = Math.max(1, Math.min(ROWS.length, (hDp - PAD_TOP - HEAD_H - PAD_BOTTOM - 4) / ROW_H));
@@ -205,7 +205,7 @@ public class TodoWidget extends AppWidgetProvider {
             if (total == 0 && i == 0) {
                 Bitmap b = blank(innerW, ROW_H, scale);
                 D r = new D(new Canvas(b), scale, b.getWidth(), b.getHeight(), fa);
-                r.text(fa ? "برای امروز کاری نیست." : "Nothing for today.", r.u(8), r.u(21), r.u(17), 0.75f, r.W - r.u(16), false);
+                r.text(fa ? "برای امروز کاری نیست." : "Nothing for today.", r.u(8), r.u(24), r.u(19), 0.75f, r.W - r.u(16), false);
                 v.setImageViewBitmap(IMGS[0], b);
                 v.setViewVisibility(ROWS[0], View.VISIBLE);
                 v.setOnClickPendingIntent(ROWS[0], Notify.openApp(c));
@@ -228,7 +228,7 @@ public class TodoWidget extends AppWidgetProvider {
     private static Bitmap drawRow(String text, boolean isDone, int wDp, float scale, boolean fa) {
         Bitmap b = blank(wDp, ROW_H, scale);
         D d = new D(new Canvas(b), scale, b.getWidth(), b.getHeight(), fa);
-        float box = d.u(16), bx = d.u(8), cy = d.H / 2f;
+        float box = d.u(18), bx = d.u(8), cy = d.H / 2f;
         RectF r = new RectF(d.x(bx), cy - box / 2, d.x(bx + box), cy + box / 2);
         r.sort();
         if (isDone) {
@@ -244,7 +244,7 @@ public class TodoWidget extends AppWidgetProvider {
         }
         d.cv.drawRoundRect(r, d.u(4), d.u(4), d.stroke(2.6f));
         float tx = bx + box + d.u(10), avail = d.W - tx - d.u(8);
-        float w = d.text(text, tx, cy + d.u(6), d.u(17), isDone ? 0.55f : 1f, avail, false);
+        float w = d.text(text, tx, cy + d.u(7), d.u(19.5f), isDone ? 0.55f : 1f, avail, false);
         if (isDone) {   // strike through the middle of the words
             Paint s = d.stroke(2f);
             s.setAlpha(150);
@@ -304,29 +304,29 @@ public class TodoWidget extends AppWidgetProvider {
             String k = next(e, now);
             if (k.length() == 10 && k.compareTo(today) >= 0 && (bestDay == null || k.compareTo(bestDay) < 0)) { bestDay = k; best = e.optString("title"); }
         }
-        float title = d.u(22);
+        float title = d.u(25);
         if (best == null) {
             d.text(d.fa ? "روزشمار" : "Countdown", padX, y0 + title, title, 1f, d.W * 0.7f, false);
-            d.text(d.fa ? "هنوز تاریخی اضافه نشده." : "No dates added yet.", padX, y0 + title + d.u(34), d.u(17), 0.75f, d.W - 2 * padX, false);
+            d.text(d.fa ? "هنوز تاریخی اضافه نشده." : "No dates added yet.", padX, y0 + title + d.u(36), d.u(19), 0.75f, d.W - 2 * padX, false);
             return;
         }
         int days = daysBetween(today, bestDay);
         d.text(best, padX, y0 + title, title, 1f, d.W - 2 * padX - d.u(30), false);
         float bigSize = Math.min(d.u(56), d.H * 0.42f), by = y0 + title + d.u(10) + bigSize * 0.92f;
         float bw = d.text(days == 0 ? (d.fa ? "امروز!" : "Today!") : d.n(days), padX, by, bigSize, 1f, d.W * 0.6f, false);
-        if (days > 0) d.text(d.fa ? "روز مانده" : (days == 1 ? "day left" : "days left"), padX + bw + d.u(10), by - d.u(4), d.u(19), 0.85f, d.W * 0.4f, false);
-        if (by + d.u(26) < d.H - d.u(6)) d.text(prettyDate(bestDay, d.fa), padX, by + d.u(24), d.u(14), 0.7f, d.W - 2 * padX, false);
+        if (days > 0) d.text(d.fa ? "روز مانده" : (days == 1 ? "day left" : "days left"), padX + bw + d.u(10), by - d.u(4), d.u(21), 0.85f, d.W * 0.4f, false);
+        if (by + d.u(28) < d.H - d.u(6)) d.text(prettyDate(bestDay, d.fa), padX, by + d.u(26), d.u(16), 0.7f, d.W - 2 * padX, false);
     }
 
     private static void drawSteps(Context c, D d, JSONObject set, float padX, float y0) {
         int steps = Math.max(0, Steps.today(c));
         int goal = set.optInt("stepGoal", 8000);
         float pct = goal > 0 ? Math.min(1f, steps / (float) goal) : 0f;
-        float title = d.u(22);
+        float title = d.u(25);
         d.text(d.fa ? "قدم‌شمار" : "Steps", padX, y0 + title, title, 1f, d.W * 0.6f, false);
         float bigSize = Math.min(d.u(46), d.H * 0.34f), by = y0 + title + d.u(8) + bigSize * 0.92f;
         float bw = d.text(d.n(steps), padX, by, bigSize, 1f, d.W * 0.6f, false);
-        d.text(d.fa ? "از " + d.n(goal) + " قدم" : "of " + d.n(goal) + " steps", padX + bw + d.u(10), by - d.u(4), d.u(16), 0.8f, d.W * 0.4f, false);
+        d.text(d.fa ? "از " + d.n(goal) + " قدم" : "of " + d.n(goal) + " steps", padX + bw + d.u(10), by - d.u(4), d.u(18), 0.8f, d.W * 0.4f, false);
         // progress bar: black outline, ink fill
         float barY = by + d.u(14), barH = d.u(12);
         if (barY + barH < d.H - d.u(8)) {

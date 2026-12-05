@@ -11,31 +11,31 @@
         android:orientation="vertical" android:paddingLeft="12dp" android:paddingRight="12dp"
         android:paddingTop="20dp" android:paddingBottom="8dp">
 
-        <ImageView android:id="@+id/w_head" android:layout_width="match_parent" android:layout_height="38dp"
+        <ImageView android:id="@+id/w_head" android:layout_width="match_parent" android:layout_height="42dp"
             android:scaleType="fitCenter" android:contentDescription="@string/w_today" />
 
-        <FrameLayout android:id="@+id/w_row0" android:layout_width="match_parent" android:layout_height="30dp">
+        <FrameLayout android:id="@+id/w_row0" android:layout_width="match_parent" android:layout_height="34dp">
             <ImageView android:id="@+id/w_img0" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null" />
         </FrameLayout>
-        <FrameLayout android:id="@+id/w_row1" android:layout_width="match_parent" android:layout_height="30dp">
+        <FrameLayout android:id="@+id/w_row1" android:layout_width="match_parent" android:layout_height="34dp">
             <ImageView android:id="@+id/w_img1" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null" />
         </FrameLayout>
-        <FrameLayout android:id="@+id/w_row2" android:layout_width="match_parent" android:layout_height="30dp">
+        <FrameLayout android:id="@+id/w_row2" android:layout_width="match_parent" android:layout_height="34dp">
             <ImageView android:id="@+id/w_img2" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null" />
         </FrameLayout>
-        <FrameLayout android:id="@+id/w_row3" android:layout_width="match_parent" android:layout_height="30dp">
+        <FrameLayout android:id="@+id/w_row3" android:layout_width="match_parent" android:layout_height="34dp">
             <ImageView android:id="@+id/w_img3" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null" />
         </FrameLayout>
-        <FrameLayout android:id="@+id/w_row4" android:layout_width="match_parent" android:layout_height="30dp">
+        <FrameLayout android:id="@+id/w_row4" android:layout_width="match_parent" android:layout_height="34dp">
             <ImageView android:id="@+id/w_img4" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null" />
         </FrameLayout>
-        <FrameLayout android:id="@+id/w_row5" android:layout_width="match_parent" android:layout_height="30dp">
+        <FrameLayout android:id="@+id/w_row5" android:layout_width="match_parent" android:layout_height="34dp">
             <ImageView android:id="@+id/w_img5" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null" />
         </FrameLayout>
-        <FrameLayout android:id="@+id/w_row6" android:layout_width="match_parent" android:layout_height="30dp">
+        <FrameLayout android:id="@+id/w_row6" android:layout_width="match_parent" android:layout_height="34dp">
             <ImageView android:id="@+id/w_img6" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null" />
         </FrameLayout>
-        <FrameLayout android:id="@+id/w_row7" android:layout_width="match_parent" android:layout_height="30dp">
+        <FrameLayout android:id="@+id/w_row7" android:layout_width="match_parent" android:layout_height="34dp">
             <ImageView android:id="@+id/w_img7" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null" />
         </FrameLayout>
     </LinearLayout>
