@@ -315,7 +315,7 @@ public class TodoWidget extends AppWidgetProvider {
         float bigSize = Math.min(d.u(56), d.H * 0.42f), by = y0 + title + d.u(10) + bigSize * 0.92f;
         float bw = d.text(days == 0 ? (d.fa ? "امروز!" : "Today!") : d.n(days), padX, by, bigSize, 1f, d.W * 0.6f, false);
         if (days > 0) d.text(d.fa ? "روز مانده" : (days == 1 ? "day left" : "days left"), padX + bw + d.u(10), by - d.u(4), d.u(21), 0.85f, d.W * 0.4f, false);
-        if (by + d.u(28) < d.H - d.u(6)) d.text(prettyDate(bestDay, d.fa), padX, by + d.u(26), d.u(16), 0.7f, d.W - 2 * padX, false);
+        if (by + d.u(28) < d.H - d.u(6)) d.text(prettyDate(bestDay, d.fa, Store.settings(st).optString("cal", "")), padX, by + d.u(26), d.u(16), 0.7f, d.W - 2 * padX, false);
     }
 
     private static void drawSteps(Context c, D d, JSONObject set, float padX, float y0) {
@@ -391,13 +391,16 @@ public class TodoWidget extends AppWidgetProvider {
         return k.compareTo(today) < 0 ? (now.get(Calendar.YEAR) + 1) + date.substring(4) : k;
     }
 
-    private static String prettyDate(String k, boolean fa) {
+    /** A date in the calendar picked in Settings › Calendar (default: Solar Hijri in Persian, Gregorian otherwise). */
+    private static String prettyDate(String k, boolean fa, String cal) {
         Calendar d = parse(k);
-        if (fa) {
-            android.icu.text.SimpleDateFormat f = new android.icu.text.SimpleDateFormat("d MMMM y", new android.icu.util.ULocale("fa_IR@calendar=persian"));
-            return f.format(d.getTime());
-        }
-        return new java.text.SimpleDateFormat("MMMM d, yyyy", Locale.US).format(d.getTime());
+        String icuCal = "persian".equals(cal) ? "persian"
+                : "islamic-umalqura".equals(cal) ? "islamic-umalqura"
+                : "gregory".equals(cal) ? "gregorian"
+                : (fa ? "persian" : "gregorian");
+        android.icu.text.SimpleDateFormat f = new android.icu.text.SimpleDateFormat(fa ? "d MMMM y" : "MMMM d, y",
+                new android.icu.util.ULocale((fa ? "fa_IR" : "en_US") + "@calendar=" + icuCal));
+        return f.format(d.getTime());
     }
 
     private static int daysBetween(String a, String b) {

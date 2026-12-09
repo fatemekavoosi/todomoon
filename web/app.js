@@ -811,7 +811,11 @@ const diffDays = (a, b) => Math.round((parseKey(b) - parseKey(a)) / 86400000);
 const wdOf = (k) => (parseKey(k).getDay() + 1) % 7; // Saturday = 0
 const pctOf = (a, b) => b ? Math.round(a / b * 100) : 0;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const fmt = (k, o) => new Intl.DateTimeFormat(L().locale, o).format(parseKey(k));
+/* the calendar is the user's choice, independent of the language: Solar Hijri, Lunar Hijri or Gregorian */
+const CALS = ["persian", "islamic-umalqura", "gregory"];
+function calId() { const c = state.settings && state.settings.cal; return CALS.includes(c) ? c : (state.lang === "fa" ? "persian" : "gregory"); }
+const calLocale = (cal = calId()) => `${L().locale.split("-u-")[0]}-u-ca-${cal}`;
+const fmt = (k, o, cal) => new Intl.DateTimeFormat(calLocale(cal), o).format(parseKey(k));
 const fmtTime = (t) => { const [h, m] = t.split(":").map(Number); return new Intl.DateTimeFormat(L().numLocale, { hour: "numeric", minute: "2-digit" }).format(new Date(2000, 0, 1, h, m)); };
 const nowHM = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 
@@ -1158,10 +1162,10 @@ VIEWS.task = () => {
   return h + foot();
 };
 
-/* calendar months follow the viewer's calendar: Persian in Persian, Gregorian in English */
+/* calendar months follow the chosen calendar (Settings › Calendar); by default Solar Hijri in Persian, Gregorian otherwise */
 function calParts(d) {
   const o = {};
-  new Intl.DateTimeFormat(L().partsLocale, { year: "numeric", month: "numeric", day: "numeric" }).formatToParts(d).forEach(p => { if (p.type !== "literal") o[p.type] = parseInt(p.value, 10); });
+  new Intl.DateTimeFormat(`en-US-u-ca-${calId()}-nu-latn`, { year: "numeric", month: "numeric", day: "numeric" }).formatToParts(d).forEach(p => { if (p.type !== "literal") o[p.type] = parseInt(p.value, 10); });
   return o;
 }
 function monthStart(k) { let d = parseKey(k); while (calParts(d).day > 1) d.setDate(d.getDate() - 1); return dayKey(d); }
@@ -1436,6 +1440,26 @@ const SNOOZE_T = {
   ur: { snooze: "اسنوز", snoozeSm: "یاددہانی پر «بعد میں یاد دلائیں» بٹن", snoozeFor: "کتنی دیر بعد", later: (n) => `${n} منٹ بعد` },
   id: { snooze: "Tunda", snoozeSm: "Tombol “ingatkan nanti” pada pengingat", snoozeFor: "Tunda selama", later: (n) => `${n} menit lagi` }
 };
+/* calendar choice (Settings › Calendar): works in every language */
+const CAL_T = {
+  fa: { title: "تقویم", sm: "نوع تاریخ در کل برنامه و صفحه‌ی تقویم", auto: "مثل زبان برنامه", persian: "شمسی (هجری خورشیدی)", islamic: "قمری (هجری قمری)", gregory: "میلادی" },
+  en: { title: "Calendar", sm: "Which dates the app and the calendar page use", auto: "Match the language", persian: "Solar Hijri (Persian)", islamic: "Lunar Hijri (Islamic)", gregory: "Gregorian" },
+  ar: { title: "التقويم", sm: "نوع التاريخ في التطبيق وصفحة التقويم", auto: "حسب اللغة", persian: "هجري شمسي", islamic: "هجري قمري", gregory: "ميلادي" },
+  tr: { title: "Takvim", sm: "Uygulamada ve takvim sayfasında kullanılan tarih", auto: "Dile göre", persian: "Hicri Şemsi (İran)", islamic: "Hicri Kamerî", gregory: "Miladi" },
+  es: { title: "Calendario", sm: "Qué fechas usan la app y la página del calendario", auto: "Según el idioma", persian: "Hégira solar (persa)", islamic: "Hégira lunar (islámico)", gregory: "Gregoriano" },
+  fr: { title: "Calendrier", sm: "Les dates utilisées dans l'app et la page calendrier", auto: "Selon la langue", persian: "Hégire solaire (persan)", islamic: "Hégire lunaire (islamique)", gregory: "Grégorien" },
+  de: { title: "Kalender", sm: "Welche Daten die App und die Kalenderseite zeigen", auto: "Wie die Sprache", persian: "Solare Hidschra (persisch)", islamic: "Lunare Hidschra (islamisch)", gregory: "Gregorianisch" },
+  ru: { title: "Календарь", sm: "Какие даты показывают приложение и календарь", auto: "Как язык", persian: "Солнечная хиджра (иранский)", islamic: "Лунная хиджра (исламский)", gregory: "Григорианский" },
+  pt: { title: "Calendário", sm: "Quais datas o app e a página do calendário usam", auto: "Igual ao idioma", persian: "Hégira solar (persa)", islamic: "Hégira lunar (islâmico)", gregory: "Gregoriano" },
+  it: { title: "Calendario", sm: "Quali date usano l'app e la pagina del calendario", auto: "Come la lingua", persian: "Egira solare (persiano)", islamic: "Egira lunare (islamico)", gregory: "Gregoriano" },
+  zh: { title: "日历", sm: "应用和日历页面使用的日期", auto: "跟随语言", persian: "波斯太阳历", islamic: "伊斯兰阴历", gregory: "公历" },
+  ja: { title: "暦", sm: "アプリとカレンダーで使う日付", auto: "言語に合わせる", persian: "ペルシャ太陽暦", islamic: "イスラム太陰暦", gregory: "西暦（グレゴリオ暦）" },
+  ko: { title: "달력", sm: "앱과 달력 페이지에서 쓰는 날짜", auto: "언어에 맞춤", persian: "페르시아 태양력", islamic: "이슬람 태음력", gregory: "양력(그레고리력)" },
+  hi: { title: "कैलेंडर", sm: "ऐप और कैलेंडर पेज में कौन-सी तारीखें दिखें", auto: "भाषा के अनुसार", persian: "सौर हिजरी (फ़ारसी)", islamic: "चंद्र हिजरी (इस्लामी)", gregory: "ग्रेगोरियन" },
+  ur: { title: "کیلنڈر", sm: "ایپ اور کیلنڈر صفحے میں تاریخ کی قسم", auto: "زبان کے مطابق", persian: "شمسی ہجری", islamic: "قمری ہجری", gregory: "عیسوی" },
+  id: { title: "Kalender", sm: "Tanggal yang dipakai aplikasi dan halaman kalender", auto: "Ikuti bahasa", persian: "Hijriah Syamsiah (Persia)", islamic: "Hijriah Qamariah (Islam)", gregory: "Masehi" }
+};
+
 /* home-screen widgets (Settings › Widget): three separate widgets, each can be put on the home screen */
 const WADD_T = {
   fa: { sm: "یک ویجت انتخاب کن و روی صفحه‌ی گوشی بگذار؛ هر چندتا که بخواهی.", add: "افزودن به صفحه‌ی گوشی", tick: "روی هر کار در ویجت بزن تا تیک بخورد.", hint: "یا روی یک جای خالی صفحه‌ی گوشی انگشتت را نگه دار، «ویجت‌ها» را بزن و todomoon را پیدا کن." },
@@ -1561,6 +1585,8 @@ VIEWS.settings = () => {
   h += sLink("notif", c.notif, c.notifSm, x.nf.tasks === false ? s.off : s.on);
   h += sLink("remind", c.remind, s.remSm, x.remOn ? (x.lead ? c.lMin(num(x.lead)) : c.l0) : s.off);
   h += sLink("theme", c.theme, c.themeSm, x.thNames[x.theme]);
+  { const ct = CAL_T[state.lang] || CAL_T.en, cur = state.settings.cal;
+    h += sLink("cal", ct.title, ct.sm, CALS.includes(cur) ? ct[cur.split("-")[0]] : ct.auto); }
   h += `<div class="sgrp">${esc(s.daily)}</div>` + sRow(s.daily, s.dailySm) +
     `<div class="srow sub"><div class="daychips" style="padding:0">${CATS.map(k => `<button type="button" class="daychip" data-act="setDaily" data-c="${k}" aria-pressed="${!!dailyDef(k)}">${esc(l.cats[k])}</button>`).join("")}</div></div>`;
   // the maker's name, the same English text in every language
@@ -1571,7 +1597,7 @@ VIEWS.settings = () => {
 
 VIEWS.setsub = () => {
   const x = setCtx(), { s, c, nf } = x, k = state.route.id;
-  const titles = { lang: s.lang, widget: c.widget, notif: c.notif, remind: c.remind, theme: c.theme };
+  const titles = { lang: s.lang, widget: c.widget, notif: c.notif, remind: c.remind, theme: c.theme, cal: (CAL_T[state.lang] || CAL_T.en).title };
   let h = `<header class="shead"><div class="backrow"><button type="button" class="iconbtn" data-act="back" aria-label="${esc(L().d.back)}"><span class="flip">${ICON("back", 2)}</span></button><h1 class="ptitle">${esc(titles[k] || s.title)}</h1></div></header><div class="slist">`;
   const tog = (key, on) => `<button type="button" class="pill" data-act="custToggle" data-k="${key}" aria-pressed="${on}">${esc(on ? s.on : s.off)}</button>`;
   if (k === "lang") {
@@ -1606,6 +1632,13 @@ VIEWS.setsub = () => {
     const sn = SNOOZE_T[state.lang] || SNOOZE_T.en, snOn = snoozeOn();
     h += `<div class="sgrp">${esc(sn.snooze)}</div>` + sRow(sn.snooze, sn.snoozeSm, `<button type="button" class="pill" data-act="setSnooze" aria-pressed="${snOn}">${esc(snOn ? s.on : s.off)}</button>`);
     if (snOn) h += `<div class="sgrp">${esc(sn.snoozeFor)}</div><div class="langlist">` + [5, 10, 15, 30].map(m => sPick("setSnoozeMin", m, snoozeMin() === m, sn.later(num(m)))).join("") + `</div>`;
+  } else if (k === "cal") {
+    // each choice shows today's date in that calendar
+    const ct = CAL_T[state.lang] || CAL_T.en, cur = CALS.includes(state.settings.cal) ? state.settings.cal : "auto", t = today();
+    const sample = (cal) => fmt(t, { day: "numeric", month: "long", year: "numeric" }, cal);
+    h += `<div class="ssm spad">${esc(ct.sm)}</div><div class="langlist">` +
+      sPick("setCal", "auto", cur === "auto", ct.auto, sample(state.lang === "fa" ? "persian" : "gregory")) +
+      CALS.map(cal => sPick("setCal", cal, cur === cal, ct[cal.split("-")[0]], sample(cal))).join("") + `</div>`;
   } else if (k === "theme") {
     h += `<div class="ssm spad">${esc(c.themeSm)}</div><div class="langlist">` + Object.keys(x.thNames).map(t =>
       sPick("setTheme", t, x.theme === t, x.thNames[t], "", `<span class="sw">${THEMES[t].map(col => `<i style="background:${col}"></i>`).join("")}</span>`)).join("") + `</div>`;
@@ -1851,6 +1884,7 @@ function removeTasks(ids, msg) {
 function findList(id) { return state.lists.find(l => l.id === id); }
 
 const ACT = {
+  setCal: (el) => { const v = el.dataset.v; if (v === "auto") delete state.settings.cal; else state.settings.cal = v; state.calMonth = null; changed(); },
   pinWidget: (el) => { try { AndroidBridge.pinWidget(el.dataset.v); } catch (e) {} },
   tonePick: () => { try { AndroidBridge.pickSound(); } catch (e) {} },
   toneDefault: () => { try { AndroidBridge.resetSound(); } catch (e) {} render(); },
