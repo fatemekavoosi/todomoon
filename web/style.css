@@ -622,6 +622,48 @@ ul.tasks li > .flag { margin-top: 4px; }
 .adddays { display: flex; flex-wrap: wrap; gap: 5px; width: 100%; }
 .adddays .daychip { padding: 3px 10px; }   /* no colored category dots on task rows or filter chips */
 .tile::before { display: none; }
+/* Christmas season (Dec 1 – Jan 15): falling snow and a Santa hat on the cats */
+.xhat { display: none; }
+html.xmas .xhat { display: inline; }
+html.xmas .peek { overflow: visible; }
+.xcap, .xlights { display: none; }
+/* snow settled on the edges: card headers, the light cards and the bottom bar */
+html.xmas .xcap {
+  display: block; position: absolute; z-index: 2; top: -7px; inset-inline-start: 8px; inset-inline-end: 86px; height: 12px; pointer-events: none;
+  background: radial-gradient(circle at 50% 0, #f4fbff 5px, transparent 5.6px) 0 3px / 15px 10px repeat-x, linear-gradient(#f4fbff, #f4fbff) 0 0 / 100% 6px no-repeat;
+  border-radius: 6px 6px 0 0; filter: drop-shadow(0 1px 1px rgba(0,0,0,.28));
+}
+/* settled snow: an uneven drift (--snowcap) that thins out at both ends; each card starts at a different spot */
+html.xmas .tile::after, html.xmas .nav-in::before {
+  content: ""; position: absolute; top: -7px; inset-inline: 2px; height: 16px; pointer-events: none;
+  background: var(--snowcap) 0 0 / 200px 16px repeat-x;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+  filter: drop-shadow(0 1px 1px rgba(13,43,54,.2));
+}
+html.xmas .tile:nth-child(2n)::after { background-position: -64px 0; }
+html.xmas .tile:nth-child(3n)::after { background-position: -131px 0; }
+html.xmas .nav-in::before { top: -8px; inset-inline: 6px; z-index: 1; background-position: -90px 0; filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)); }
+/* a pine garland with warm lights along the top of each card header (drawn by garlandArt(), set as --garland / --glow);
+   the two sets of lights glow up and down in turn */
+html.xmas .band .xcap { display: none; }
+/* the two tapered ends are the element's own background; the middle strip (::before) fades out under them,
+   so the garland thins to a natural tip at each end; ::after holds the warm lights, which glow softly */
+html.xmas .xlights {
+  display: block; position: absolute; z-index: 2; top: -13px; inset-inline-start: 0; inset-inline-end: 76px; height: 28px; pointer-events: none;
+  background: var(--gCapL) left top / 48px 28px no-repeat, var(--gCapR) right top / 48px 28px no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.4));
+}
+html.xmas .xlights::before, html.xmas .xlights::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 28px; right: 28px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+}
+html.xmas .xlights::before { background: var(--garland) 0 0 / 128px 28px repeat-x; }
+html.xmas .xlights::after { left: 40px; right: 40px; background: var(--xglow) 0 0 / 128px 28px repeat-x; animation: xmasTw 2.4s ease-in-out infinite alternate; }
+@keyframes xmasTw { from { opacity: 1; } to { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { html.xmas .xlights::after { animation: none; } }
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 55; }   /* above the intro too; taps pass through */
 body.light .peek { display: none; }   /* no hanging cat on the settings pages */
 .cat { grid-template-columns: 56px minmax(0, 1fr); }   /* no crescent count badge on category rows */   /* no cat ears on the square stat tiles */
 .sbtn { width: 100%; border: 0; border-bottom: 1px solid rgba(13,43,54,.12); background: transparent; font: inherit; text-align: start; cursor: pointer; color: inherit; }

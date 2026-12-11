@@ -863,7 +863,8 @@ function normTask(x) {
 /* ---------- small builders ---------- */
 function bar(p) { return `<div class="bar"><div class="tr"><i style="width:${p}%"></i></div>${PAW}<span class="pct">${num(p)}${L().pct}</span></div>`; }
 function band(title, extra = "", icon = CRESCENT, perch = false) {
-  return `<div class="band">${icon}<h2>${title}</h2>${extra}${perch ? PERCH : ""}</div>`;
+  // .xcap / .xlights: snow and fairy lights, shown only in the Christmas season
+  return `<div class="band"><span class="xcap" aria-hidden="true"></span><span class="xlights" aria-hidden="true"></span>${icon}<h2>${title}</h2>${extra}${perch ? PERCH : ""}</div>`;
 }
 function bandAct(act, label, data = "") { return `<button type="button" class="act" data-act="${act}" ${data}><span>${esc(label)}</span>${CHEV}</button>`; }
 function tile(lb, big, sm, p) { return `<div class="tile parch"><div class="lb">${esc(lb)}</div><div class="big">${esc(big)}</div><div class="sm">${esc(sm)}</div>${bar(p)}</div>`; }
@@ -1440,6 +1441,26 @@ const SNOOZE_T = {
   ur: { snooze: "اسنوز", snoozeSm: "یاددہانی پر «بعد میں یاد دلائیں» بٹن", snoozeFor: "کتنی دیر بعد", later: (n) => `${n} منٹ بعد` },
   id: { snooze: "Tunda", snoozeSm: "Tombol “ingatkan nanti” pada pengingat", snoozeFor: "Tunda selama", later: (n) => `${n} menit lagi` }
 };
+/* Christmas look switch (Settings, only shown Dec 1 – Jan 15) */
+const XMAS_T = {
+  fa: { lb: "حال‌وهوای کریسمس", sm: "برف، کلاه و شال گربه، ریسه‌ی چراغ" },
+  en: { lb: "Christmas look", sm: "Snow, the cat's hat and scarf, fairy lights" },
+  ar: { lb: "أجواء عيد الميلاد", sm: "الثلج، قبعة القط ووشاحه، أضواء الزينة" },
+  tr: { lb: "Yılbaşı görünümü", sm: "Kar, kedinin şapkası ve atkısı, süs ışıkları" },
+  es: { lb: "Ambiente navideño", sm: "Nieve, gorro y bufanda del gato, lucecitas" },
+  fr: { lb: "Ambiance de Noël", sm: "Neige, bonnet et écharpe du chat, guirlande lumineuse" },
+  de: { lb: "Weihnachtslook", sm: "Schnee, Mütze und Schal der Katze, Lichterkette" },
+  ru: { lb: "Новогоднее оформление", sm: "Снег, шапка и шарф кота, гирлянда" },
+  pt: { lb: "Clima de Natal", sm: "Neve, gorro e cachecol do gato, pisca-pisca" },
+  it: { lb: "Atmosfera natalizia", sm: "Neve, cappello e sciarpa del gatto, lucine" },
+  zh: { lb: "圣诞装扮", sm: "雪花、猫咪的帽子和围巾、彩灯" },
+  ja: { lb: "クリスマス気分", sm: "雪、ネコの帽子とマフラー、イルミネーション" },
+  ko: { lb: "크리스마스 분위기", sm: "눈, 고양이 모자와 목도리, 꼬마전구" },
+  hi: { lb: "क्रिसमस का रूप", sm: "बर्फ़, बिल्ली की टोपी और मफ़लर, झालर की रोशनी" },
+  ur: { lb: "کرسمس کا انداز", sm: "برف، بلی کی ٹوپی اور مفلر، رنگین روشنیاں" },
+  id: { lb: "Suasana Natal", sm: "Salju, topi dan syal kucing, lampu hias" }
+};
+
 /* calendar choice (Settings › Calendar): works in every language */
 const CAL_T = {
   fa: { title: "تقویم", sm: "نوع تاریخ در کل برنامه و صفحه‌ی تقویم", auto: "مثل زبان برنامه", persian: "شمسی (هجری خورشیدی)", islamic: "قمری (هجری قمری)", gregory: "میلادی" },
@@ -1642,6 +1663,11 @@ VIEWS.setsub = () => {
   } else if (k === "theme") {
     h += `<div class="ssm spad">${esc(c.themeSm)}</div><div class="langlist">` + Object.keys(x.thNames).map(t =>
       sPick("setTheme", t, x.theme === t, x.thNames[t], "", `<span class="sw">${THEMES[t].map(col => `<i style="background:${col}"></i>`).join("")}</span>`)).join("") + `</div>`;
+    // the Christmas look sits with the themes (only Dec 1 – Jan 15)
+    if (xmasSeason()) {
+      const xt = XMAS_T[state.lang] || XMAS_T.en, on = !state.settings.xmasOff;
+      h += sRow(xt.lb, "", `<button type="button" class="pill" data-act="xmasToggle" aria-pressed="${on}">${esc(on ? s.on : s.off)}</button>`);
+    }
   }
   return h + `</div>`;
 };
@@ -1884,6 +1910,7 @@ function removeTasks(ids, msg) {
 function findList(id) { return state.lists.find(l => l.id === id); }
 
 const ACT = {
+  xmasToggle: () => { if (state.settings.xmasOff) delete state.settings.xmasOff; else state.settings.xmasOff = true; applyXmas(); changed(); },
   setCal: (el) => { const v = el.dataset.v; if (v === "auto") delete state.settings.cal; else state.settings.cal = v; state.calMonth = null; changed(); },
   pinWidget: (el) => { try { AndroidBridge.pinWidget(el.dataset.v); } catch (e) {} },
   tonePick: () => { try { AndroidBridge.pickSound(); } catch (e) {} },
@@ -2175,6 +2202,150 @@ setInterval(() => {
   document.addEventListener("touchcancel", finish, { passive: true });
 })();
 
+/* ---------- Christmas season: Dec 1 – Jan 15 ---------- */
+// adds html.xmas (Santa hats on the cats) and lets soft snow fall from the top of the screen
+// Settings has a switch to turn it off (settings.xmasOff); applyXmas() starts or stops everything to match
+const xmasSeason = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 15);
+let stopSnow = null, garlandDone = false;
+// the pine garland for the card headers: a 96×26 tile of needles in several greens, plus two tiles of warm bulbs that
+// take turns glowing. Drawn once with a fixed seed so every header looks the same.
+// Drawn once with fixed seeds so every header and card looks the same each time:
+//  --garland: a seamless 128×28 strip of pine, built from small twigs with needles on both sides (dark ones behind,
+//             light ones in front); --gCapL / --gCapR: the two ends, where the twigs get shorter and thinner to a tip;
+//  --xglow: warm bulbs scattered among the needles; --snowcap: a 200×16 strip of settled snow with an uneven top,
+//             soft drops hanging off the edge and a cool shadow underneath.
+function garlandArt() {
+  if (garlandDone) return; garlandDone = true;
+  const H = 28, W = 128, CAP = 48;
+  const svgUrl = (w, h, inner) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${inner}</svg>`)}")`;
+  const back = ["#173d23", "#1d4a2a", "#245c33"], front = ["#2f6f3d", "#3a824a", "#4c9a58", "#5aa863"];
+  // pine between x0 and x1; taper(x) 0…1 scales twig length (0 = bare tip); wrap repeats twigs across the tile edges
+  function pine(x0, x1, taper, seed, wrap) {
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const paths = {};
+    const add = (col, d) => { paths[col] = (paths[col] || "") + d; };
+    const stemY = (x) => H / 2 + Math.sin(x / W * Math.PI * 2) * 1.4;
+    for (const layer of [0, 1]) {
+      const pal = layer ? front : back, n = Math.round((x1 - x0) * (layer ? .5 : .4));
+      for (let i = 0; i < n; i++) {
+        const x = x0 + rnd() * (x1 - x0), s = taper(x); if (s < .08) continue;
+        const up = rnd() < .5, side = rnd() < .5 ? -1 : 1;
+        const ang = (up ? -1 : 1) * (15 + rnd() * 55) * Math.PI / 180;
+        const dx = Math.cos(ang) * side, dy = Math.sin(ang), len = (layer ? 6 : 8.5 + rnd() * 3) * (.35 + .65 * s) + rnd() * 3 * s;
+        const bx = x, by = stemY(x) + (rnd() - .5) * 3;
+        for (const off of (wrap ? [-W, 0, W] : [0])) {
+          const ox = bx + off; if (ox < x0 - 16 || ox > x1 + 16) continue;
+          add("#3d4a26", `M${ox.toFixed(1)} ${by.toFixed(1)}l${(dx * len).toFixed(1)} ${(dy * len).toFixed(1)}`);
+          for (let d = 1; d < len; d += 1.25) {
+            const px = ox + dx * d, py = by + dy * d, nl = (2.6 + rnd() * 1.6) * (.6 + .4 * s) * (1 - d / len * .3);
+            for (const sgn of [-1, 1]) {
+              const a2 = Math.atan2(dy, dx) + sgn * (0.9 + rnd() * .3);
+              add(pal[Math.floor(rnd() * pal.length)], `M${px.toFixed(1)} ${py.toFixed(1)}l${(Math.cos(a2) * nl).toFixed(1)} ${(Math.sin(a2) * nl).toFixed(1)}`);
+            }
+          }
+        }
+      }
+    }
+    // twig stems first, then back needles, then front needles
+    const order = ["#3d4a26", ...back, ...front];
+    return order.filter(c => paths[c]).map(c => `<path d="${paths[c]}" stroke="${c}" stroke-width="${c === "#3d4a26" ? .9 : 1.05}" stroke-linecap="round" fill="none"/>`).join("");
+  }
+  const glowDefs = `<defs><radialGradient id="g"><stop offset="0" stop-color="#fffbe6"/><stop offset=".28" stop-color="#ffe07a" stop-opacity=".95"/><stop offset="1" stop-color="#ffb02e" stop-opacity="0"/></radialGradient></defs>`;
+  const bulb = (x, y, r = 7) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#g)"/><circle cx="${x}" cy="${y}" r="1.7" fill="#fffbe0"/>`;
+  const capArt = pine(0, CAP, (x) => Math.min(1, Math.max(0, (x - 3) / 36)), 99, false) + glowDefs + bulb(32, 12, 6);
+  const root = document.documentElement.style;
+  root.setProperty("--garland", svgUrl(W, H, pine(0, W, () => 1, 7, true)));
+  root.setProperty("--gCapL", svgUrl(CAP, H, capArt));
+  root.setProperty("--gCapR", svgUrl(CAP, H, `<g transform="translate(${CAP} 0) scale(-1 1)">${capArt}</g>`));
+  root.setProperty("--xglow", svgUrl(W, H, glowDefs + bulb(14, 11) + bulb(47, 17) + bulb(82, 10) + bulb(112, 16)));
+
+  // settled snow: periodic bumps so the strip repeats without a seam
+  const SW = 200, SH = 16;
+  const drops = [[18, 3, 3.2], [52, 4.5, 2.2], [77, 2.6, 4], [118, 5, 2.6], [151, 3.2, 3.4], [183, 4, 1.8]];
+  const per = (x, c) => { const d = Math.abs(x - c) % SW; return Math.min(d, SW - d); };
+  const topY = (x) => { const t = x / SW * Math.PI * 2; return 3.2 - 1.1 * Math.sin(t * 3 + 1) - .6 * Math.sin(t * 7 + .4); };
+  const botY = (x) => { const t = x / SW * Math.PI * 2; let y = 8.6 + .9 * Math.sin(t * 2 + .5) + .5 * Math.sin(t * 5 + 2); for (const [c, w, h] of drops) y += h * Math.exp(-((per(x, c) / w) ** 2)); return y; };
+  let top = "", bot = "";
+  for (let x = 0; x <= SW; x += 2) top += `${x ? "L" : "M"}${x} ${topY(x).toFixed(2)}`;
+  for (let x = SW; x >= 0; x -= 2) bot += `L${x} ${botY(x).toFixed(2)}`;
+  let under = ""; for (let x = 0; x <= SW; x += 2) under += `${x ? "L" : "M"}${x} ${(botY(x) - .8).toFixed(2)}`;
+  const snow = `<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f3f8fb"/><stop offset="1" stop-color="#d7e5ee"/></linearGradient></defs>` +
+    `<path d="${top}${bot}Z" fill="url(#s)"/><path d="${under}" fill="none" stroke="#b7cad6" stroke-width="1.1" opacity=".7"/>` +
+    `<path d="${top}" fill="none" stroke="#fff" stroke-width="1" opacity=".9"/>` +
+    [[30, 5], [96, 4.4], [140, 5.6], [170, 4.2]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".7" fill="#fff"/>`).join("");
+  root.setProperty("--snowcap", svgUrl(SW, SH, snow));
+}
+function applyXmas() {
+  const on = xmasSeason() && !(state.settings && state.settings.xmasOff);
+  if (on) garlandArt();
+  document.documentElement.classList.toggle("xmas", on);
+  if (!on) { if (stopSnow) { stopSnow(); stopSnow = null; } return; }
+  if (stopSnow || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  stopSnow = startSnow();
+}
+function startSnow() {
+  const cv = document.createElement("canvas");
+  cv.id = "snow"; cv.setAttribute("aria-hidden", "true");
+  document.body.appendChild(cv);
+  const ctx = cv.getContext("2d");
+  let W = 0, H = 0, dpr = 1, flakes = [], last = 0, raf = 0, stopped = false;
+  // six-armed snow crystals, drawn once into small canvases: plain arms, arms with side branches, and feathery ones
+  const crystal = (style) => {
+    const S = 64, c = document.createElement("canvas"); c.width = c.height = S;
+    const g = c.getContext("2d"); g.translate(S / 2, S / 2); g.strokeStyle = "#fff"; g.lineCap = "round";
+    for (let i = 0; i < 6; i++) {
+      g.save(); g.rotate(i * Math.PI / 3);
+      g.lineWidth = 3.2; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -28); g.stroke();
+      g.lineWidth = 2.4;
+      const branches = style === 0 ? [[-12, 7]] : style === 1 ? [[-10, 8], [-19, 6]] : [[-7, 5], [-13, 7], [-19, 6], [-24, 4]];
+      for (const [y, l] of branches) { g.beginPath(); g.moveTo(0, y); g.lineTo(-l, y - l); g.moveTo(0, y); g.lineTo(l, y - l); g.stroke(); }
+      g.restore();
+    }
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(0, 0, 4, 0, 6.283); g.fill();
+    return c;
+  };
+  const sprites = [crystal(0), crystal(1), crystal(2)];
+  // most are small dots; some are crystals; a few are big, faint and slow, like the ones close to the eye
+  const make = (top) => {
+    const k = Math.random(), big = k > .93, cr = big || k > .6;
+    const s = big ? 24 + Math.random() * 16 : cr ? 7 + Math.random() * 9 : 0;
+    return { x: Math.random() * W, y: top ? -40 - Math.random() * 40 : Math.random() * H,
+      r: 1 + Math.random() * 1.8, s, img: cr ? sprites[Math.floor(Math.random() * 3)] : null,
+      rot: Math.random() * 6.28, spin: (Math.random() - .5) * (big ? .3 : .9),
+      vy: big ? 12 + Math.random() * 10 : 18 + Math.random() * 32, sway: 8 + Math.random() * 16, ph: Math.random() * 6.28,
+      a: big ? .16 + Math.random() * .14 : .5 + Math.random() * .45 };
+  };
+  function size() {
+    dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(70, Math.max(28, W * H / 9000)));
+    while (flakes.length < n) flakes.push(make(false));
+    flakes.length = n;
+  }
+  function tick(t) {
+    const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      f.y += f.vy * dt; f.ph += dt * 0.9; f.rot += f.spin * dt;
+      const x = f.x + Math.sin(f.ph) * f.sway;
+      if (f.y > H + 40) Object.assign(f, make(true));
+      ctx.globalAlpha = f.a;
+      if (f.img) {
+        ctx.save(); ctx.translate(x, f.y); ctx.rotate(f.rot); ctx.drawImage(f.img, -f.s / 2, -f.s / 2, f.s, f.s); ctx.restore();
+      } else {
+        ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, 6.283); ctx.fill();
+      }
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  // pause while the app is in the background, so it costs no battery
+  const vis = () => { if (stopped) return; if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
+  size(); addEventListener("resize", size); document.addEventListener("visibilitychange", vis);
+  raf = requestAnimationFrame(tick);
+  return () => { stopped = true; cancelAnimationFrame(raf); removeEventListener("resize", size); document.removeEventListener("visibilitychange", vis); cv.remove(); };
+}
+applyXmas();
+
 /* ---------- Android app bridge (only present inside the todomoon APK) ---------- */
 // hand the saved state to Android so reminders, the morning summary and the widget work while the app is closed
 function syncNative(body) { try { if (window.AndroidBridge) AndroidBridge.saveState(body || snapshotBody(), state.lang); } catch (e) {} }
@@ -2244,6 +2415,7 @@ function useLocal() {
     else { const old = lsGet("todo.tasks"); applyBody(old ? { tasks: JSON.parse(old) } : null); }
   } catch (e) { applyBody(null); }
   if (pullWidget(true)) lsSet("todo.state", snapshotBody());
+  applyXmas();   // the saved settings may turn the Christmas look off
   logToday(); pullSteps(); render(); checkReminders(); syncNative();
 }
 async function init() {

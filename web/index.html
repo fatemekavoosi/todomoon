@@ -29,8 +29,55 @@
   <path fill="currentColor" d="M30 80 C26 64 27 52 33 44 L30 26 C30 21 34 19 38 21 L60 31 C65 29 70 29 74 29 L94 18 C98 16 103 18 102 23 L101 42 C108 50 109 64 105 80 Z"/>
   <g class="eye"><circle cx="55" cy="54" r="10" fill="#a6d6c9"/><circle cx="56.5" cy="53" r="6" fill="#04131a"/><circle cx="58.5" cy="50" r="2.2" fill="#f3eaf5"/></g>
   <g class="eye"><circle cx="82" cy="51" r="10" fill="#a6d6c9"/><circle cx="83.5" cy="50" r="6" fill="#04131a"/><circle cx="85.5" cy="47" r="2.2" fill="#f3eaf5"/></g>
+  <defs>
+    <!-- knitted scarf: red and green blocks split by thin white lines, with tiny white snowflakes -->
+    <!-- knitted scarf like the reference: red and green stripes with faint knit rows -->
+    <pattern id="xknitA" width="16" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
+      <rect width="5" height="3" fill="#d22a31"/><rect x="5" width="3" height="3" fill="#2f7d3c"/><rect x="8" width="5" height="3" fill="#e2474d"/><rect x="13" width="3" height="3" fill="#2f7d3c"/>
+      <rect y="2.4" width="16" height=".6" fill="#000" opacity=".12"/>
+    </pattern>
+    <pattern id="xknitB" width="3" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <rect width="3" height="5" fill="#d22a31"/><rect y="5" width="3" height="3" fill="#2f7d3c"/><rect y="8" width="3" height="5" fill="#e2474d"/><rect y="13" width="3" height="3" fill="#2f7d3c"/>
+      <rect x="2.4" width=".6" height="16" fill="#000" opacity=".12"/>
+    </pattern>
+  </defs>
+  <g class="xhat"><!-- knitted scarf around the neck -->
+    <path fill="url(#xknitA)" d="M29 65 C50 75 86 73 107 61 L108 74 C86 84 50 86 28 78 Z"/>
+    <path d="M29 65 C50 75 86 73 107 61 M28 78 C50 86 86 84 108 74" fill="none" stroke="#7a1218" stroke-width="1" opacity=".5"/>
+  </g>
   <ellipse cx="47" cy="80" rx="11" ry="7.5" fill="currentColor"/><ellipse cx="89" cy="80" rx="11" ry="7.5" fill="currentColor"/>
   <path d="M43 83 v3 M48 84 v3 M85 83 v3 M90 84 v3" stroke="#1f5f63" stroke-width="1.6" stroke-linecap="round"/>
+  <g class="xhat"><!-- the scarf's hanging end, in front of the paw, with a white fringe -->
+    <path fill="url(#xknitB)" d="M92 70 L106 66 L114 106 L100 110 Z"/>
+    <path d="M92 70 L106 66 L114 106 L100 110 Z" fill="none" stroke="#7a1218" stroke-width="1" opacity=".5"/>
+    <path d="M101 110 v7 M104 109.3 v7 M107 108.5 v7 M110 107.7 v7 M113 106.9 v7" stroke="#f6f1e8" stroke-width="1.9" stroke-linecap="round"/>
+  </g>
+  <g class="xhat"><!-- Santa hat, only in the Christmas season (html.xmas): the size of the head, covering both ears,
+       with a fluffy white brim and a white pompom on top -->
+    <!-- knitted beanie: red dome with ribbed knit lines running up to the crown -->
+    <clipPath id="xbeanie"><path d="M27 40 C24 14 44 5 67 5 C90 5 110 13 107 40 Z"/></clipPath>
+    <path fill="#d22a31" d="M27 40 C24 14 44 5 67 5 C90 5 110 13 107 40 Z"/>
+    <g clip-path="url(#xbeanie)" fill="none" stroke-linecap="round">
+      <g stroke="#9c1b22" stroke-width="1.5" opacity=".55">
+        <path d="M30 42Q36 18 60 6"/><path d="M36 42Q40 18 62 6"/><path d="M42 42Q45 18 63 6"/><path d="M48 42Q50 18 64 6"/><path d="M54 42Q55 18 65 6"/><path d="M60 42Q61 18 66 6"/><path d="M66 42Q66 18 67 6"/><path d="M72 42Q72 18 68 6"/><path d="M78 42Q78 18 69 6"/><path d="M84 42Q84 18 70 6"/><path d="M90 42Q89 18 71 6"/><path d="M96 42Q94 18 72 6"/><path d="M102 42Q99 18 74 6"/><path d="M108 42Q104 18 76 6"/>
+      </g>
+      <g stroke="#f2676c" stroke-width=".8" opacity=".45">
+        <path d="M33 42Q38 18 61 6"/><path d="M45 42Q47 18 63.5 6"/><path d="M57 42Q58 18 65.5 6"/><path d="M69 42Q69 18 67.5 6"/><path d="M81 42Q81 18 69.5 6"/><path d="M93 42Q91 18 71.5 6"/><path d="M105 42Q101 18 75 6"/>
+      </g>
+      <path d="M67 5 C90 5 110 13 107 40 L96 40 C97 24 86 10 67 5 Z" fill="#7d1219" stroke="none" opacity=".25"/>
+      <path d="M34 34 C36 21 46 12 58 9" stroke="#fff" stroke-width="3" opacity=".18"/>
+    </g>
+    <!-- thick fluffy white brim -->
+    <path d="M26 41 C50 33 84 32 108 41" fill="none" stroke="#efe9df" stroke-width="12" stroke-linecap="round"/>
+    <g fill="#fbf8f2">
+      <circle cx="27" cy="42" r="4.6"/><circle cx="34" cy="38.8" r="4.8"/><circle cx="42" cy="36.6" r="4.8"/><circle cx="50" cy="35.2" r="4.8"/><circle cx="58" cy="34.4" r="4.8"/><circle cx="66" cy="34.1" r="4.8"/><circle cx="74" cy="34.2" r="4.8"/><circle cx="82" cy="34.8" r="4.8"/><circle cx="90" cy="36.2" r="4.8"/><circle cx="98" cy="38.4" r="4.8"/><circle cx="106" cy="41.6" r="4.6"/>
+      <circle cx="31" cy="44.6" r="3.8"/><circle cx="40" cy="42.4" r="3.8"/><circle cx="49" cy="41.2" r="3.8"/><circle cx="58" cy="40.6" r="3.8"/><circle cx="67" cy="40.4" r="3.8"/><circle cx="76" cy="40.6" r="3.8"/><circle cx="85" cy="41.2" r="3.8"/><circle cx="94" cy="42.4" r="3.8"/><circle cx="103" cy="44.4" r="3.8"/>
+    </g>
+    <path d="M30 46 C50 42 84 41 104 46" fill="none" stroke="#c9c0b4" stroke-width="1" opacity=".6"/>
+    <!-- fluffy pompom -->
+    <g fill="#fbf8f2"><circle cx="67" cy="1" r="7"/><circle cx="61" cy="3" r="4.2"/><circle cx="73" cy="3" r="4.2"/><circle cx="62.5" cy="-3.5" r="4"/><circle cx="71.5" cy="-3.5" r="4"/><circle cx="67" cy="-6" r="3.8"/></g>
+    <path d="M62 4 l2 -1.5 M71 4.5 l-2 -1.5 M66 -2 l1.5 1.5 M63.5 -4.5 l1.5 1 M70 -5 l-1.4 1.2" stroke="#d7cec2" stroke-width=".9" stroke-linecap="round"/>
+  </g>
 </svg>
 <div id="overlay"></div>
 <!-- intro: the user's cat-with-notepad on mint paper. It rises in, the cat blinks, the sparkles twinkle, the notepad sways;
