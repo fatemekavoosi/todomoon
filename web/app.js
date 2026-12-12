@@ -2346,6 +2346,21 @@ function startSnow() {
 }
 applyXmas();
 
+// the winter cat blinks every few seconds at a slightly random, natural pace (now and then twice in a row):
+// the closed-eye picture is already loaded on top of the open one and is just made visible for ~150 ms
+(function catBlink() {
+  const cat = document.querySelector(".winter-cat"); if (!cat) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const blinkOnce = (then) => { cat.classList.add("blink"); setTimeout(() => { cat.classList.remove("blink"); if (then) setTimeout(then, 160); }, 150); };
+  const next = () => setTimeout(() => {
+    if (!document.hidden && document.documentElement.classList.contains("xmas")) {
+      if (Math.random() < .2) blinkOnce(() => blinkOnce()); else blinkOnce();
+    }
+    next();
+  }, 2800 + Math.random() * 3800);
+  next();
+})();
+
 /* ---------- Android app bridge (only present inside the todomoon APK) ---------- */
 // hand the saved state to Android so reminders, the morning summary and the widget work while the app is closed
 function syncNative(body) { try { if (window.AndroidBridge) AndroidBridge.saveState(body || snapshotBody(), state.lang); } catch (e) {} }

@@ -623,9 +623,30 @@ ul.tasks li > .flag { margin-top: 4px; }
 .adddays .daychip { padding: 3px 10px; }   /* no colored category dots on task rows or filter chips */
 .tile::before { display: none; }
 /* Christmas season (Dec 1 – Jan 15): falling snow and a Santa hat on the cats */
-.xhat { display: none; }
-html.xmas .xhat { display: inline; }
-html.xmas .peek { overflow: visible; }
+/* in the season the drawn cat is replaced by the illustrated winter cat */
+html.xmas .peek { display: none; }
+.winter-cat { display: none; }
+html.xmas .winter-cat {
+  display: block; position: fixed; z-index: 4; width: 145px; height: 145px;
+  inset-inline-start: 4%; bottom: calc(38px + env(safe-area-inset-bottom, 0px));   /* paws (≈80% down the picture) rest on the snow on the bar */
+  pointer-events: none; user-select: none; -webkit-user-select: none;
+}
+html.xmas body.light .winter-cat { display: none; }   /* not on the settings pages, like the old cat */
+.winter-cat img { -webkit-user-drag: none; }
+.cat-tail {   /* behind the body, on its left; swings from its base at the bottom right */
+  position: absolute; left: -6px; bottom: 18px; width: 74px; height: 74px; z-index: 1;
+  transform-origin: 74% 74%; animation: tailWag 3.8s ease-in-out infinite;   /* the tail's cut base, tucked behind the body */
+}
+.cat-body {   /* a very gentle breath, pinned at the paw line so the paws stay on the snow */
+  position: relative; width: 100%; height: 100%; z-index: 2;
+  transform-origin: 50% 80%; animation: gentleBreathe 4.2s ease-in-out infinite;
+}
+.cat-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.cat-blink { opacity: 0; }   /* shown for ~150 ms at a time by catBlink() */
+.winter-cat.blink .cat-blink { opacity: 1; }
+@keyframes tailWag { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+@keyframes gentleBreathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.018); } }
+@media (prefers-reduced-motion: reduce) { .cat-tail, .cat-body { animation: none; } }
 .xcap, .xlights { display: none; }
 /* snow settled on the edges: card headers, the light cards and the bottom bar */
 html.xmas .xcap {
